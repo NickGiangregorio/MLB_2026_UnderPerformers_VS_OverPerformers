@@ -325,6 +325,24 @@
       letter-spacing: .15em;
       text-transform: uppercase;
     }
+    .featured-names {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 13px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .featured-names li {
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .feature-card.under .featured-names li { background: var(--red-pale); color: var(--red); }
+    .feature-card.over .featured-names li { background: var(--green-pale); color: var(--green); }
     .feature-detail {
       position: relative;
       z-index: 1;
@@ -714,18 +732,32 @@
     <section aria-labelledby="headlines-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker">The biggest gaps in the supplied tables</p>
+          <p class="section-kicker">Featured players from your supplied tables</p>
           <h2 id="headlines-title">Why results ran below or above expectation</h2>
         </div>
         <p class="section-note">The gap is wOBA minus xwOBA; its direction shows how actual results compared with expected production.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card under">
-          <p class="card-label">Widest negative gap</p>
+          <p class="card-label">Featured underperformers</p>
+          <ul class="featured-names" aria-label="Featured underperformers">
+            <li>Salvador Perez</li>
+            <li>Vladimir Guerrero Jr.</li>
+            <li>Marcus Semien</li>
+            <li>Cal Raleigh</li>
+            <li>Jarren Duran</li>
+          </ul>
           <p class="feature-detail">Across this group, wOBA is below xwOBA: actual offensive value trailed the estimate based on contact quality and walks. The gap shows the size of that difference, but does not identify a specific cause for each hitter.</p>
         </article>
         <article class="feature-card over">
-          <p class="card-label">Widest positive gap</p>
+          <p class="card-label">Featured overperformers</p>
+          <ul class="featured-names" aria-label="Featured overperformers">
+            <li>Ceddanne Rafaela</li>
+            <li>Chandler Simpson</li>
+            <li>TJ Rumfield</li>
+            <li>Randy Arozarena</li>
+            <li>Pete Crow-Armstrong</li>
+          </ul>
           <p class="feature-detail">Across this group, wOBA is above xwOBA: actual offensive value outpaced the estimate based on contact quality and walks. The gap shows how far results exceeded that estimate, not the specific cause.</p>
         </article>
       </div>
