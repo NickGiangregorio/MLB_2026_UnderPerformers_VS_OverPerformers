@@ -169,22 +169,6 @@
       font-size: 17px;
       line-height: 1.65;
     }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 35px;
-      color: #cbd2da;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .hero-meta span + span::before {
-      margin-right: 22px;
-      color: #68778a;
-      content: "/";
-    }
     @media (max-width: 1080px) {
       .hero-art { display: none; }
     }
@@ -640,8 +624,6 @@
       .masthead-inner, main, .footer-inner { width: min(100% - 32px, 1120px); }
       .hero { padding: 64px 0 59px; }
       .hero-art { display: none; }
-      .hero-meta { gap: 12px; }
-      .hero-meta span + span::before { margin-right: 12px; }
       .intro { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
       .intro-copy { font-size: 19px; }
       .definition { max-width: 440px; }
@@ -697,11 +679,6 @@
       <p class="eyebrow">2026 MLB · Qualified hitters</p>
       <h1>Overachievers<br><em>vs.</em> Underachievers</h1>
       <p class="dek">Which qualified hitters are outproducing their expected numbers — and which are falling short? A 2026 season comparison using wOBA and xwOBA.</p>
-      <div class="hero-meta">
-        <span>Baseball Savant</span>
-        <span>Qualified hitters</span>
-        <span>wOBA &amp; xwOBA</span>
-      </div>
     </div>
   </section>
 
