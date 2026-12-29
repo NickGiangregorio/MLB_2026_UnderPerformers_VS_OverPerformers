@@ -18,7 +18,7 @@ This project analyzes offensive performance across 135 qualified MLB hitters dur
 - wOBA − xwOBA differential
 - Batting Average
 - Strikeout Percentage
-- Walk Percentage
+- Average Exit Velocity
 - Hard-Hit Percentage
 - Hits
 
