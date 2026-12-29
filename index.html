@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Overachievers vs. underachievers among qualified MLB hitters in the 2026 season, using Baseball Savant wOBA and xwOBA data.">
+  <title>2026 MLB: Overachievers vs. Underachievers — The Gap Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142236;
+      --muted: #68768a;
+      --paper: #f6f4ef;
+      --white: #fffefa;
+      --navy: #101b2b;
+      --line: #e4e5e2;
+      --red: #be493a;
+      --red-pale: #f8e9e5;
+      --green: #16765b;
+      --green-pale: #e4f1e9;
+      --gold: #e5b94f;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, var(--red) 0 50%, var(--gold) 50%);
+    }
+    .masthead {
+      background: var(--navy);
+      color: #f9f7ef;
+    }
+    .masthead-inner, main, .footer-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    .masthead-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff20;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .season-label {
+      color: #d3d8df;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 74px;
+      background:
+        radial-gradient(ellipse at 83% 20%, #30435a 0, transparent 40%),
+        linear-gradient(118deg, #101b2b 0%, #142337 66%, #1a2d41 100%);
+      color: #fffefa;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#ffffff16 .8px, transparent .8px);
+      background-size: 19px 19px;
+      mask-image: linear-gradient(90deg, transparent 38%, #000 100%);
+      content: "";
+      opacity: .38;
+      pointer-events: none;
+    }
+    .hero::after {
+      position: absolute;
+      right: max(-70px, calc((100vw - 1120px) / 2 - 35px));
+      bottom: -175px;
+      width: 440px;
+      height: 440px;
+      border: 1px solid #ffffff16;
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px #ffffff09, 0 0 0 78px #ffffff06;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-art {
+      position: absolute;
+      top: 50%;
+      right: max(24px, calc((100vw - 1120px) / 2));
+      z-index: 0;
+      width: min(35vw, 390px);
+      transform: translateY(-46%);
+      opacity: .9;
+      pointer-events: none;
+    }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .hero-art .orbit { stroke: #ffffff24; stroke-dasharray: 3 8; }
+    .hero-art .trend-under { stroke: #e78370; }
+    .hero-art .trend-over { stroke: #78c9a2; }
+    .hero-art .data-point { fill: #182a3d; stroke-width: 2; }
+    .hero-art .art-label {
+      fill: #d4dbe1;
+      font: 700 9px "Segoe UI", Arial, sans-serif;
+      letter-spacing: 1.4px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: block;
+      height: auto;
+      max-width: 650px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(48px, 7.6vw, 88px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .dek {
+      max-width: 590px;
+      margin: 23px 0 0;
+      color: #cbd2da;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 35px;
+      color: #cbd2da;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .hero-meta span + span::before {
+      margin-right: 22px;
+      color: #68778a;
+      content: "/";
+    }
+    @media (max-width: 1080px) {
+      .hero-art { display: none; }
+    }
+    main { padding-bottom: 88px; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr);
+      gap: 60px;
+      padding: 56px 0 52px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intro-copy {
+      max-width: 690px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.65;
+    }
+    .intro-copy strong { color: var(--red); font-weight: 400; }
+    .definition {
+      align-self: center;
+      padding: 19px 20px;
+      border-left: 2px solid var(--gold);
+      background: #efede6;
+      color: #546174;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .definition b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .weight-intro,
+    .weight-note,
+    .weight-source { margin: 0; }
+    .weight-intro { font-size: 11px; }
+    .weight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 14px;
+      margin: 8px 0 11px;
+    }
+    .weight-grid div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #dad8d0;
+    }
+    .weight-grid dt,
+    .weight-grid dd { margin: 0; font-size: 11px; }
+    .weight-grid dd {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+    .weight-note { font-size: 11px; line-height: 1.5; }
+    .weight-source {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .weight-source a { color: var(--ink); font-weight: 700; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 54px 0 22px;
+    }
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 43px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+    .section-note {
+      max-width: 260px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 233px;
+      padding: 25px 26px 23px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    .feature-card::after {
+      position: absolute;
+      top: -32px;
+      right: -22px;
+      width: 150px;
+      height: 150px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: .06;
+      box-shadow: 0 0 0 17px currentColor, 0 0 0 35px currentColor;
+      content: "";
+    }
+    .feature-card.under { color: var(--red); }
+    .feature-card.over { color: var(--green); }
+    .card-label {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .feature-detail {
+      position: relative;
+      z-index: 1;
+      max-width: 410px;
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .table-section { margin-top: 58px; }
+    .table-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 0 14px;
+    }
+    .table-topline h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+    }
+    .under-section .table-topline h3::before,
+    .over-section .table-topline h3::before {
+      display: inline-block;
+      width: 8px;
+      height: 23px;
+      margin-right: 12px;
+      border-radius: 8px;
+      content: "";
+      vertical-align: -4px;
+    }
+    .under-section .table-topline h3::before { background: var(--red); }
+    .over-section .table-topline h3::before { background: var(--green); }
+    .table-caption {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #dfe3e8;
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 12px 28px #1422360d;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      padding: 14px 17px;
+      background: var(--navy);
+      color: #f9f7ef;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .under-section th { border-top: 3px solid #d98272; }
+    .over-section th { border-top: 3px solid #70b99a; }
+    th:nth-child(2),
+    th:nth-child(3),
+    th:nth-child(4),
+    th:nth-child(5) { text-align: right; }
+    td {
+      padding: 14px 17px;
+      border-top: 1px solid #eceef0;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:nth-child(even) { background: #f8f9f8; }
+    tbody tr:hover { background: #f0f4f5; }
+    td:first-child { min-width: 190px; color: var(--ink); font-weight: 700; }
+    td:nth-child(2),
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5) { text-align: right; }
+    .diff {
+      display: inline-block;
+      min-width: 55px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .diff.negative { background: var(--red-pale); color: var(--red); }
+    .diff.positive { background: var(--green-pale); color: var(--green); }
+    .bar-cell { min-width: 160px; }
+    .bar-track {
+      position: relative;
+      width: 135px;
+      height: 5px;
+      border-radius: 5px;
+      background: #e9e8e1;
+    }
+    .bar-fill {
+      position: absolute;
+      top: 0;
+      height: 5px;
+      border-radius: inherit;
+    }
+    .bar-fill.negative { right: 50%; background: var(--red); }
+    .bar-fill.positive { left: 50%; background: var(--green); }
+    .bar-midpoint { position: absolute; left: 50%; top: -3px; width: 1px; height: 11px; background: #aab0b7; }
+    .spotlights-label {
+      margin: 23px 0 12px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .player-profile {
+      display: grid;
+      grid-template-columns: 122px minmax(0, 1fr);
+      min-height: 190px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    .player-photo {
+      position: relative;
+      min-height: 190px;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 43%, #ffffff 0, #f0eee7 58%, #e6e3da 100%);
+    }
+    .jersey-stage {
+      display: grid;
+      min-height: 190px;
+      height: 100%;
+      place-items: center;
+      padding: 11px 0 17px;
+    }
+    .jersey-art {
+      width: 138px;
+      height: 146px;
+      overflow: visible;
+      animation: jersey-float 4.4s ease-in-out infinite;
+      animation-delay: var(--jersey-delay, 0s);
+      filter: drop-shadow(0 7px 6px #1422362e);
+      transform-origin: 50% 80%;
+    }
+    .jersey-body {
+      fill: #fffefa;
+      stroke: #c7c8c5;
+      stroke-width: 1.5;
+    }
+    .jersey-pinstripe {
+      fill: none;
+      stroke: var(--jersey-stripe);
+      stroke-width: 1.1;
+    }
+    .jersey-piping {
+      fill: none;
+      stroke: var(--jersey-main);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .jersey-piping { stroke-width: 2.5; }
+    .jersey-cuff {
+      fill: none;
+      stroke: var(--jersey-accent);
+      stroke-width: 3;
+    }
+    .jersey-player {
+      fill: var(--jersey-main);
+      font: 900 9px var(--sans);
+      letter-spacing: 1px;
+    }
+    .jersey-number {
+      fill: var(--jersey-accent);
+      font: 900 43px var(--sans);
+      stroke: var(--jersey-main);
+      stroke-width: 1.6px;
+      paint-order: stroke;
+      text-anchor: middle;
+    }
+    @keyframes jersey-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    .player-photo figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 14px 8px 7px;
+      background: linear-gradient(transparent, #101b2bd9);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: .04em;
+      pointer-events: none;
+    }
+    .player-copy { align-self: center; padding: 16px 17px; }
+    .player-gap {
+      margin: 0 0 6px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .player-profile.under .player-gap { color: var(--red); }
+    .player-profile.over .player-gap { color: var(--green); }
+    .player-copy h4 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+    .player-copy p:last-child {
+      margin: 9px 0 0;
+      color: #59677a;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .closing {
+      max-width: 750px;
+      margin: 56px auto 0;
+      text-align: center;
+    }
+    .closing .eyebrow { justify-content: center; color: var(--red); }
+    .closing p {
+      margin: 14px 0 0;
+      color: #536176;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.65;
+    }
+    footer {
+      background: var(--navy);
+      color: #cbd2da;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 25px 0;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+    .footer-inner p { margin: 0; }
+    @media (max-width: 700px) {
+      .masthead-inner, main, .footer-inner { width: min(100% - 32px, 1120px); }
+      .hero { padding: 64px 0 59px; }
+      .hero-art { display: none; }
+      .hero-meta { gap: 12px; }
+      .hero-meta span + span::before { margin-right: 12px; }
+      .intro { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+      .intro-copy { font-size: 19px; }
+      .definition { max-width: 440px; }
+      .section-heading { align-items: start; flex-direction: column; margin-top: 43px; }
+      .section-note { text-align: left; }
+      .feature-grid { grid-template-columns: 1fr; gap: 12px; }
+      .feature-card { min-height: 205px; }
+      .player-grid { grid-template-columns: 1fr; gap: 11px; }
+      .player-profile { grid-template-columns: 112px minmax(0, 1fr); min-height: 170px; }
+      .player-photo { min-height: 170px; }
+      .player-copy { padding: 14px; }
+      .table-section { margin-top: 43px; }
+      .table-topline { align-items: start; flex-direction: column; gap: 5px; }
+      .closing { margin-top: 44px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .jersey-art { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#" aria-label="The Gap Report home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>The Gap Report</span>
+      </a>
+      <span class="season-label">A 2026 MLB notebook</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 390 300" role="presentation">
+        <circle class="orbit" cx="205" cy="145" r="118" fill="none"/>
+        <circle class="orbit" cx="205" cy="145" r="87" fill="none"/>
+        <path d="M55 207 C105 190 119 91 175 125 S253 230 332 79" fill="none" stroke="#ffffff20" stroke-width="1.5"/>
+        <path class="trend-under" d="M79 101 C128 118 152 146 205 154 S282 179 322 207" fill="none" stroke-width="2.5"/>
+        <path class="trend-over" d="M76 222 C128 212 145 183 201 164 S268 107 326 91" fill="none" stroke-width="2.5"/>
+        <circle class="data-point" cx="205" cy="154" r="7" stroke="#e78370"/>
+        <circle class="data-point" cx="201" cy="164" r="7" stroke="#78c9a2"/>
+        <circle cx="205" cy="145" r="39" fill="#e8e6df" opacity=".96"/>
+        <path d="M181 116 C198 129 202 158 191 174 M229 116 C212 129 208 158 219 174" fill="none" stroke="#bd5448" stroke-width="2"/>
+        <path d="M186 127l5-4m-1 13 6-3m-2 13 6-2m-7 12 6-1m25-28-5-4m1 13-6-3m2 13-6-2m7 12-6-1" fill="none" stroke="#bd5448" stroke-width="1.6"/>
+        <text class="art-label" x="19" y="79">UNDER</text>
+        <text class="art-label" x="291" y="250">OVER</text>
+      </svg>
+    </div>
+    <div class="masthead-inner hero-content">
+      <p class="eyebrow">2026 MLB · Qualified hitters</p>
+      <h1>Overachievers<br><em>vs.</em> Underachievers</h1>
+      <p class="dek">Which qualified hitters are outproducing their expected numbers — and which are falling short? A 2026 season comparison using wOBA and xwOBA.</p>
+      <div class="hero-meta">
+        <span>Baseball Savant</span>
+        <span>Qualified hitters</span>
+        <span>wOBA &amp; xwOBA</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" aria-label="Introduction">
+      <p class="intro-copy"><strong>wOBA</strong> (weighted On-Base Average) values a hitter’s offensive outcomes using season-specific run-value weights. <strong>xwOBA</strong> uses the same framework, but estimates batted-ball outcomes from exit velocity and launch angle (and sprint speed on some plays) instead of relying only on what happened. Comparing wOBA with xwOBA shows how actual production measures up to expected production.</p>
+      <aside class="definition">
+        <b>2026 wOBA event weights</b>
+        <p class="weight-intro">Run-value weight for each event:</p>
+        <dl class="weight-grid">
+          <div><dt>Unintentional BB</dt><dd>0.698</dd></div>
+          <div><dt>Hit by pitch</dt><dd>0.729</dd></div>
+          <div><dt>Single</dt><dd>0.890</dd></div>
+          <div><dt>Double</dt><dd>1.261</dd></div>
+          <div><dt>Triple</dt><dd>1.596</dd></div>
+          <div><dt>Home run</dt><dd>2.049</dd></div>
+        </dl>
+        <p class="weight-note">The weighted total is divided by plate appearances with standard exclusions. xwOBA uses the same framework but estimates batted-ball outcomes; walks, strikeouts and hit-by-pitches use actual results. The gap here is wOBA minus xwOBA.</p>
+        <p class="weight-source">2026 coefficients: <a href="https://www.fangraphs.com/tools/guts?type=cn" target="_blank" rel="noopener noreferrer">FanGraphs GUTS</a>.</p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="headlines-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">The biggest gaps in the supplied tables</p>
+          <h2 id="headlines-title">Why results ran below or above expectation</h2>
+        </div>
+        <p class="section-note">The gap is wOBA minus xwOBA; its direction shows how actual results compared with expected production.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card under">
+          <p class="card-label">Widest negative gap</p>
+          <p class="feature-detail">Across this group, wOBA is below xwOBA: actual offensive value trailed the estimate based on contact quality and walks. The gap shows the size of that difference, but does not identify a specific cause for each hitter.</p>
+        </article>
+        <article class="feature-card over">
+          <p class="card-label">Widest positive gap</p>
+          <p class="feature-detail">Across this group, wOBA is above xwOBA: actual offensive value outpaced the estimate based on contact quality and walks. The gap shows how far results exceeded that estimate, not the specific cause.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="table-section under-section" aria-labelledby="under-title">
+      <div class="table-topline">
+        <h3 id="under-title">Running below expectation</h3>
+        <p class="table-caption">Actual wOBA is lower than expected wOBA</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">Gap visual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Salvador Perez</td><td>.285</td><td>.316</td><td><span class="diff negative">−.031</span></td><td>.229</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:31%"></span></div></td></tr>
+            <tr><td>Vladimir Guerrero Jr.</td><td>.305</td><td>.331</td><td><span class="diff negative">−.026</span></td><td>.260</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:26%"></span></div></td></tr>
+            <tr><td>Marcus Semien</td><td>.276</td><td>.300</td><td><span class="diff negative">−.024</span></td><td>.215</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.024"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:24%"></span></div></td></tr>
+            <tr><td>Cal Raleigh</td><td>.297</td><td>.312</td><td><span class="diff negative">−.015</span></td><td>.182</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.015"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:15%"></span></div></td></tr>
+            <tr><td>Jarren Duran</td><td>.274</td><td>.301</td><td><span class="diff negative">−.027</span></td><td>.207</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.027"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:27%"></span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spotlights-label">Player spotlights</p>
+      <div class="player-grid" aria-label="Underachiever player profiles">
+        <article class="player-profile under">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Kansas City Royals-inspired jersey for Salvador Perez, number 13">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#004687;--jersey-accent:#c09a5b;--jersey-stripe:#dce6f0;--jersey-delay:0s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-perez" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-perez" startOffset="50%" text-anchor="middle">PEREZ</textPath></text>
+                <text class="jersey-number" x="90" y="128">13</text>
+              </svg>
+            </div>
+            <figcaption>Back · Kansas City · No. 13</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .285 · xwOBA .316</p>
+            <h4>Salvador Perez</h4>
+            <p>Perez hit .229 with a career-low offensive season by wOBA, though he still put up 21 home runs and 78 RBI and became Kansas City’s all-time home run leader. A stronger second half offers optimism for 2027.</p>
+          </div>
+        </article>
+        <article class="player-profile under">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Toronto Blue Jays-inspired jersey for Vladimir Guerrero Jr., number 27">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#134a8e;--jersey-accent:#e8291c;--jersey-stripe:#dce5ee;--jersey-delay:.35s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-guerrero" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-guerrero" startOffset="50%" text-anchor="middle">GUERRERO JR.</textPath></text>
+                <text class="jersey-number" x="90" y="128">27</text>
+              </svg>
+            </div>
+            <figcaption>Back · Toronto · No. 27</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .305 · xwOBA .331</p>
+            <h4>Vladimir Guerrero Jr.</h4>
+            <p>Guerrero Jr. set full-season career lows with nine home runs, 57 RBI and a .688 OPS, which fell 160 points from the year before. His wOBA trailed his xwOBA, and he had laser eye surgery early in the offseason.</p>
+          </div>
+        </article>
+        <article class="player-profile under">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a New York Mets-inspired jersey for Marcus Semien, number 10">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#002d72;--jersey-accent:#ff5910;--jersey-stripe:#dfe5ef;--jersey-delay:.7s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-semien" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-semien" startOffset="50%" text-anchor="middle">SEMIEN</textPath></text>
+                <text class="jersey-number" x="90" y="128">10</text>
+              </svg>
+            </div>
+            <figcaption>Back · New York Mets · No. 10</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .276 · xwOBA .300</p>
+            <h4>Marcus Semien</h4>
+            <p>In his first year with the Mets, Semien hit .215 with 15 home runs, 49 RBI and a .620 OPS, while adding 10 steals. His .300 xwOBA was higher than his actual mark, but still pointed to modest offensive production.</p>
+          </div>
+        </article>
+        <article class="player-profile under">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Seattle Mariners-inspired jersey for Cal Raleigh, number 29">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#005c5c;--jersey-accent:#c4a64b;--jersey-stripe:#dce9e4;--jersey-delay:1.05s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-raleigh" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-raleigh" startOffset="50%" text-anchor="middle">RALEIGH</textPath></text>
+                <text class="jersey-number" x="90" y="128">29</text>
+              </svg>
+            </div>
+            <figcaption>Back · Seattle Mariners · No. 29</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .297 · xwOBA .312</p>
+            <h4>Cal Raleigh</h4>
+            <p>After hitting 60 home runs in 2025, Raleigh batted .182 with 23 home runs and 69 RBI in 2026. He had his first three-home-run game in August, then underwent left shoulder surgery in October and was expected back by spring training.</p>
+          </div>
+        </article>
+        <article class="player-profile under">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a San Diego Padres-inspired jersey for Jarren Duran, number 16">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#2f241d;--jersey-accent:#ffc425;--jersey-stripe:#eee7d9;--jersey-delay:1.4s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-duran" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-duran" startOffset="50%" text-anchor="middle">DURAN</textPath></text>
+                <text class="jersey-number" x="90" y="128">16</text>
+              </svg>
+            </div>
+            <figcaption>Back · San Diego Padres · No. 16</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .274 · xwOBA .301</p>
+            <h4>Jarren Duran</h4>
+            <p>Duran’s 20 home runs and 21 steals showed his power and speed remained, but he hit .207 with a .627 OPS. His .301 xwOBA suggests the results lagged his expected production; a trade from Boston to San Diego gives him a fresh start.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="table-section over-section" aria-labelledby="over-title">
+      <div class="table-topline">
+        <h3 id="over-title">Running ahead of expectation</h3>
+        <p class="table-caption">Actual wOBA is higher than expected wOBA</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">Gap visual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ceddanne Rafaela</td><td>.332</td><td>.285</td><td><span class="diff positive">+.047</span></td><td>.285</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.047"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:47%"></span></div></td></tr>
+            <tr><td>Chandler Simpson</td><td>.305</td><td>.263</td><td><span class="diff positive">+.042</span></td><td>.306</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.042"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:42%"></span></div></td></tr>
+            <tr><td>TJ Rumfield</td><td>.373</td><td>.333</td><td><span class="diff positive">+.040</span></td><td>.300</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.040"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:40%"></span></div></td></tr>
+            <tr><td>Randy Arozarena</td><td>.379</td><td>.348</td><td><span class="diff positive">+.031</span></td><td>.281</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:31%"></span></div></td></tr>
+            <tr><td>Pete Crow-Armstrong</td><td>.400</td><td>.374</td><td><span class="diff positive">+.026</span></td><td>.280</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:26%"></span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spotlights-label">Player spotlights</p>
+      <div class="player-grid" aria-label="Overachiever player profiles">
+        <article class="player-profile over">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Boston Red Sox-inspired jersey for Ceddanne Rafaela, number 3">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#bd3039;--jersey-accent:#0c2340;--jersey-stripe:#f0e4e4;--jersey-delay:0s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-rafaela" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-rafaela" startOffset="50%" text-anchor="middle">RAFAELA</textPath></text>
+                <text class="jersey-number" x="90" y="128">3</text>
+              </svg>
+            </div>
+            <figcaption>Back · Boston Red Sox · No. 3</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .332 · xwOBA .285</p>
+            <h4>Ceddanne Rafaela</h4>
+            <p>Rafaela reached his first All-Star Game after batting .285 with 16 home runs, 70 RBI and 17 steals. He also earned a second Gold Glove in center field. His +.047 wOBA–xwOBA gap was the largest in this group.</p>
+          </div>
+        </article>
+        <article class="player-profile over">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Tampa Bay Rays-inspired jersey for Chandler Simpson, number 14">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#092c5c;--jersey-accent:#8fbce6;--jersey-stripe:#dfe8f0;--jersey-delay:.35s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-simpson" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-simpson" startOffset="50%" text-anchor="middle">SIMPSON</textPath></text>
+                <text class="jersey-number" x="90" y="128">14</text>
+              </svg>
+            </div>
+            <figcaption>Back · Tampa Bay Rays · No. 14</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .305 · xwOBA .263</p>
+            <h4>Chandler Simpson</h4>
+            <p>Simpson turned his speed into a .306 average and 46 steals, despite not hitting a home run. His season also brought a major defensive turnaround, moving from among baseball’s weakest defenders to one of its strongest.</p>
+          </div>
+        </article>
+        <article class="player-profile over">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Colorado Rockies-inspired jersey for TJ Rumfield, number 7">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#333366;--jersey-accent:#c4a64b;--jersey-stripe:#e6e3ed;--jersey-delay:.7s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-rumfield" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-rumfield" startOffset="50%" text-anchor="middle">RUMFIELD</textPath></text>
+                <text class="jersey-number" x="90" y="128">7</text>
+              </svg>
+            </div>
+            <figcaption>Back · Colorado Rockies · No. 7</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .373 · xwOBA .333</p>
+            <h4>TJ Rumfield</h4>
+            <p>The Rockies rookie hit .300 with 16 home runs, 73 RBI and an .843 OPS. His .390 on-base percentage led the National League, and he finished fifth in Rookie of the Year voting.</p>
+          </div>
+        </article>
+        <article class="player-profile over">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Seattle Mariners-inspired jersey for Randy Arozarena, number 56">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#005c5c;--jersey-accent:#c4a64b;--jersey-stripe:#dce9e4;--jersey-delay:1.05s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-arozarena" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-arozarena" startOffset="50%" text-anchor="middle">AROZARENA</textPath></text>
+                <text class="jersey-number" x="90" y="128">56</text>
+              </svg>
+            </div>
+            <figcaption>Back · Seattle Mariners · No. 56</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .379 · xwOBA .348</p>
+            <h4>Randy Arozarena</h4>
+            <p>Arozarena put together a career year, batting .281/.381/.484 with 26 home runs and 26 steals. He was a consistent bright spot for Seattle during a disappointing season and entered free agency afterward.</p>
+          </div>
+        </article>
+        <article class="player-profile over">
+          <figure class="player-photo">
+            <div class="jersey-stage" role="img" aria-label="Animated back view of a Chicago Cubs-inspired jersey for Pete Crow-Armstrong, number 4">
+              <svg class="jersey-art" viewBox="0 0 180 190" aria-hidden="true" style="--jersey-main:#0e3386;--jersey-accent:#cc3433;--jersey-stripe:#dfe5ef;--jersey-delay:1.4s">
+                <path class="jersey-body" d="M61 20 75 14Q90 29 105 14l14 6 38 18-14 35-19-8 1 98q-35 11-70 0l1-98-19 8-14-35z"/>
+                <path class="jersey-pinstripe" d="M63 57v99m8-101v103m8-105v105m22-105v105m8-103v103m8-101v99"/>
+                <path class="jersey-piping" d="m61 21-19 19 12 24m65-43 19 19-12 24M74 16Q90 31 106 16"/>
+                <path class="jersey-cuff" d="m27 51 13 5m-11 2 13 5m111-12-13 5m11 2-13 5"/>
+                <defs><path id="name-crow-armstrong" d="M47 76Q90 47 133 76"/></defs>
+                <text class="jersey-player"><textPath href="#name-crow-armstrong" startOffset="50%" text-anchor="middle">CROW-ARMSTRONG</textPath></text>
+                <text class="jersey-number" x="90" y="128">4</text>
+              </svg>
+            </div>
+            <figcaption>Back · Chicago Cubs · No. 4</figcaption>
+          </figure>
+          <div class="player-copy">
+            <p class="player-gap">wOBA .400 · xwOBA .374</p>
+            <h4>Pete Crow-Armstrong</h4>
+            <p>Crow-Armstrong was the unanimous NL MVP, with 45 home runs, 41 steals and elite center-field defense. His .374 xwOBA shows his breakout was supported by strong expected production, not just the box-score results.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">The takeaway</p>
+      <h2>Watch the gap, not just the label.</h2>
+      <p>Expected stats are most useful as a prompt for a closer look. For these ten hitters, the next question is whether the underlying contact and playing time support a lasting change — or whether the numbers simply need more time to settle.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>THE GAP REPORT · 2026 MLB NOTEBOOK</p>
+      <p>Source: Baseball Savant · Qualified hitters · wOBA / xwOBA</p>
+    </div>
+  </footer>
+</body>
+</html>
