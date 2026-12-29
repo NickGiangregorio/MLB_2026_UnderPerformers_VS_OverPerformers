@@ -252,6 +252,15 @@
       font-size: 10px;
     }
     .weight-source a { color: var(--ink); font-weight: 700; }
+    .tableau-frame {
+      overflow: hidden;
+      border: 1px solid #dfe3e8;
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 12px 28px #1422360d;
+    }
+    .tableauPlaceholder { width: 100%; }
+    .tableauPlaceholder noscript img { display: block; width: 100%; height: auto; }
     .section-heading {
       display: flex;
       align-items: end;
@@ -657,6 +666,49 @@
         <p class="weight-note">The weighted total is divided by plate appearances with standard exclusions. xwOBA uses the same framework but estimates batted-ball outcomes; walks, strikeouts and hit-by-pitches use actual results. The gap here is wOBA minus xwOBA.</p>
         <p class="weight-source">2026 coefficients: <a href="https://www.fangraphs.com/tools/guts?type=cn" target="_blank" rel="noopener noreferrer">FanGraphs GUTS</a>.</p>
       </aside>
+    </section>
+
+    <section class="tableau-section" aria-labelledby="tableau-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Interactive Tableau visualization</p>
+          <h2 id="tableau-title">2026 qualified hitters</h2>
+        </div>
+        <p class="section-note">Explore actual versus expected wOBA across the full group.</p>
+      </div>
+      <div class="tableau-frame">
+        <div class="tableauPlaceholder" id="viz1798584235901" role="region" aria-label="2026 hitters: actual versus expected wOBA">
+          <noscript>
+            <a href="https://public.tableau.com/views/Hitter_Comparison/2026HittersWhoBeatTheirExpectedNumbers?:showVizHome=no">
+              <img alt="2026 Hitters: Who Beat Their Expected Numbers? Actual vs. expected wOBA for Qualified Hitters" src="https://public.tableau.com/static/images/Hi/Hitter_Comparison/2026HittersWhoBeatTheirExpectedNumbers/1_rss.png" style="border: none">
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display:none">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="site_root" value="">
+            <param name="name" value="Hitter_Comparison/2026HittersWhoBeatTheirExpectedNumbers">
+            <param name="tabs" value="no">
+            <param name="toolbar" value="yes">
+            <param name="static_image" value="https://public.tableau.com/static/images/Hi/Hitter_Comparison/2026HittersWhoBeatTheirExpectedNumbers/1.png">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+          </object>
+        </div>
+      </div>
+      <script>
+        const tableauPlaceholder = document.getElementById('viz1798584235901');
+        const tableauViz = tableauPlaceholder.getElementsByTagName('object')[0];
+        tableauViz.style.width = '100%';
+        tableauViz.style.height = `${tableauPlaceholder.offsetWidth * 0.75}px`;
+        const tableauScript = document.createElement('script');
+        tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
+      </script>
     </section>
 
     <section aria-labelledby="headlines-title">
