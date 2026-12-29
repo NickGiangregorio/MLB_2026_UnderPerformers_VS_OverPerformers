@@ -393,37 +393,31 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12px;
       text-align: left;
       white-space: nowrap;
     }
     th {
-      padding: 14px 17px;
+      padding: 12px 10px;
       background: var(--navy);
       color: #f9f7ef;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
-      letter-spacing: .12em;
+      letter-spacing: .08em;
       text-transform: uppercase;
     }
     .under-section th { border-top: 3px solid #d98272; }
     .over-section th { border-top: 3px solid #70b99a; }
-    th:nth-child(2),
-    th:nth-child(3),
-    th:nth-child(4),
-    th:nth-child(5) { text-align: right; }
+    th:not(:first-child):not(:last-child) { text-align: right; }
     td {
-      padding: 14px 17px;
+      padding: 12px 10px;
       border-top: 1px solid #eceef0;
       font-variant-numeric: tabular-nums;
     }
     tbody tr:nth-child(even) { background: #f8f9f8; }
     tbody tr:hover { background: #f0f4f5; }
-    td:first-child { min-width: 190px; color: var(--ink); font-weight: 700; }
-    td:nth-child(2),
-    td:nth-child(3),
-    td:nth-child(4),
-    td:nth-child(5) { text-align: right; }
+    td:first-child { min-width: 180px; color: var(--ink); font-weight: 700; }
+    td:not(:first-child):not(.bar-cell) { text-align: right; }
     .diff {
       display: inline-block;
       min-width: 55px;
@@ -435,10 +429,10 @@
     }
     .diff.negative { background: var(--red-pale); color: var(--red); }
     .diff.positive { background: var(--green-pale); color: var(--green); }
-    .bar-cell { min-width: 160px; }
+    .bar-cell { min-width: 145px; }
     .bar-track {
       position: relative;
-      width: 135px;
+      width: 125px;
       height: 5px;
       border-radius: 5px;
       background: #e9e8e1;
@@ -791,14 +785,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">Gap visual</th></tr>
+            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">K%</th><th scope="col">OBP</th><th scope="col">Hard-hit%</th><th scope="col">Avg. EV (mph)</th><th scope="col">Hits</th><th scope="col">Gap visual</th></tr>
           </thead>
           <tbody>
-            <tr><td>Salvador Perez</td><td>.285</td><td>.316</td><td><span class="diff negative">−.031</span></td><td>.229</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:31%"></span></div></td></tr>
-            <tr><td>Jarren Duran</td><td>.274</td><td>.301</td><td><span class="diff negative">−.027</span></td><td>.207</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.027"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:27%"></span></div></td></tr>
-            <tr><td>Vladimir Guerrero Jr.</td><td>.305</td><td>.331</td><td><span class="diff negative">−.026</span></td><td>.260</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:26%"></span></div></td></tr>
-            <tr><td>Marcus Semien</td><td>.276</td><td>.300</td><td><span class="diff negative">−.024</span></td><td>.215</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.024"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:24%"></span></div></td></tr>
-            <tr><td>Cal Raleigh</td><td>.297</td><td>.312</td><td><span class="diff negative">−.015</span></td><td>.182</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.015"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:15%"></span></div></td></tr>
+            <tr><td>Salvador Perez</td><td>.285</td><td>.316</td><td><span class="diff negative">−.031</span></td><td>.229</td><td>19.0%</td><td>.274</td><td>42.7%</td><td>89.2</td><td>133</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:31%"></span></div></td></tr>
+            <tr><td>Jarren Duran</td><td>.274</td><td>.301</td><td><span class="diff negative">−.027</span></td><td>.207</td><td>27.1%</td><td>.266</td><td>39.9%</td><td>89.6</td><td>114</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.027"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:27%"></span></div></td></tr>
+            <tr><td>Vladimir Guerrero Jr.</td><td>.305</td><td>.331</td><td><span class="diff negative">−.026</span></td><td>.260</td><td>13.3%</td><td>.332</td><td>44.3%</td><td>90.3</td><td>141</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:26%"></span></div></td></tr>
+            <tr><td>Marcus Semien</td><td>.276</td><td>.300</td><td><span class="diff negative">−.024</span></td><td>.215</td><td>19.0%</td><td>.280</td><td>33.3%</td><td>86.8</td><td>106</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.024"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:24%"></span></div></td></tr>
+            <tr><td>Cal Raleigh</td><td>.297</td><td>.312</td><td><span class="diff negative">−.015</span></td><td>.182</td><td>30.9%</td><td>.296</td><td>40.0%</td><td>90.1</td><td>82</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Negative gap of 0.015"><span class="bar-midpoint"></span><span class="bar-fill negative" style="width:15%"></span></div></td></tr>
           </tbody>
         </table>
       </div>
@@ -817,7 +811,7 @@
                 <text class="jersey-number" x="90" y="128">13</text>
               </svg>
             </div>
-            <figcaption>Back · Kansas City · No. 13</figcaption>
+            <figcaption>Kansas City · No. 13</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Salvador Perez</h4>
@@ -848,7 +842,7 @@
                 <text class="jersey-number" x="90" y="128">27</text>
               </svg>
             </div>
-            <figcaption>Back · Toronto · No. 27</figcaption>
+            <figcaption>Toronto · No. 27</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Vladimir Guerrero Jr.</h4>
@@ -879,7 +873,7 @@
                 <text class="jersey-number" x="90" y="128">10</text>
               </svg>
             </div>
-            <figcaption>Back · New York Mets · No. 10</figcaption>
+            <figcaption>New York Mets · No. 10</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Marcus Semien</h4>
@@ -910,7 +904,7 @@
                 <text class="jersey-number" x="90" y="128">29</text>
               </svg>
             </div>
-            <figcaption>Back · Seattle Mariners · No. 29</figcaption>
+            <figcaption>Seattle Mariners · No. 29</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Cal Raleigh</h4>
@@ -941,7 +935,7 @@
                 <text class="jersey-number" x="90" y="128">16</text>
               </svg>
             </div>
-            <figcaption>Back · San Diego Padres · No. 16</figcaption>
+            <figcaption>San Diego Padres · No. 16</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Jarren Duran</h4>
@@ -970,14 +964,14 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">Gap visual</th></tr>
+            <tr><th scope="col">Hitter</th><th scope="col">wOBA</th><th scope="col">xwOBA</th><th scope="col">Gap</th><th scope="col">Batting avg.</th><th scope="col">K%</th><th scope="col">OBP</th><th scope="col">Hard-hit%</th><th scope="col">Avg. EV (mph)</th><th scope="col">Hits</th><th scope="col">Gap visual</th></tr>
           </thead>
           <tbody>
-            <tr><td>Ceddanne Rafaela</td><td>.332</td><td>.285</td><td><span class="diff positive">+.047</span></td><td>.285</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.047"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:47%"></span></div></td></tr>
-            <tr><td>Chandler Simpson</td><td>.305</td><td>.263</td><td><span class="diff positive">+.042</span></td><td>.306</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.042"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:42%"></span></div></td></tr>
-            <tr><td>TJ Rumfield</td><td>.373</td><td>.333</td><td><span class="diff positive">+.040</span></td><td>.300</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.040"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:40%"></span></div></td></tr>
-            <tr><td>Randy Arozarena</td><td>.379</td><td>.348</td><td><span class="diff positive">+.031</span></td><td>.281</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:31%"></span></div></td></tr>
-            <tr><td>Pete Crow-Armstrong</td><td>.400</td><td>.374</td><td><span class="diff positive">+.026</span></td><td>.280</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:26%"></span></div></td></tr>
+            <tr><td>Ceddanne Rafaela</td><td>.332</td><td>.285</td><td><span class="diff positive">+.047</span></td><td>.285</td><td>20.3%</td><td>.321</td><td>31.9%</td><td>86.3</td><td>154</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.047"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:47%"></span></div></td></tr>
+            <tr><td>Chandler Simpson</td><td>.305</td><td>.263</td><td><span class="diff positive">+.042</span></td><td>.306</td><td>7.8%</td><td>.333</td><td>13.6%</td><td>83.7</td><td>175</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.042"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:42%"></span></div></td></tr>
+            <tr><td>TJ Rumfield</td><td>.373</td><td>.333</td><td><span class="diff positive">+.040</span></td><td>.300</td><td>13.6%</td><td>.390</td><td>27.9%</td><td>84.3</td><td>164</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.040"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:40%"></span></div></td></tr>
+            <tr><td>Randy Arozarena</td><td>.379</td><td>.348</td><td><span class="diff positive">+.031</span></td><td>.281</td><td>21.6%</td><td>.381</td><td>43.5%</td><td>90.8</td><td>161</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.031"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:31%"></span></div></td></tr>
+            <tr><td>Pete Crow-Armstrong</td><td>.400</td><td>.374</td><td><span class="diff positive">+.026</span></td><td>.280</td><td>25.8%</td><td>.372</td><td>48.6%</td><td>90.6</td><td>175</td><td class="bar-cell"><div class="bar-track" role="img" aria-label="Positive gap of 0.026"><span class="bar-midpoint"></span><span class="bar-fill positive" style="width:26%"></span></div></td></tr>
           </tbody>
         </table>
       </div>
@@ -996,7 +990,7 @@
                 <text class="jersey-number" x="90" y="128">3</text>
               </svg>
             </div>
-            <figcaption>Back · Boston Red Sox · No. 3</figcaption>
+            <figcaption>Boston Red Sox · No. 3</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Ceddanne Rafaela</h4>
@@ -1027,7 +1021,7 @@
                 <text class="jersey-number" x="90" y="128">14</text>
               </svg>
             </div>
-            <figcaption>Back · Tampa Bay Rays · No. 14</figcaption>
+            <figcaption>Tampa Bay Rays · No. 14</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Chandler Simpson</h4>
@@ -1058,7 +1052,7 @@
                 <text class="jersey-number" x="90" y="128">7</text>
               </svg>
             </div>
-            <figcaption>Back · Colorado Rockies · No. 7</figcaption>
+            <figcaption>Colorado Rockies · No. 7</figcaption>
           </figure>
           <div class="player-copy">
             <h4>TJ Rumfield</h4>
@@ -1089,7 +1083,7 @@
                 <text class="jersey-number" x="90" y="128">56</text>
               </svg>
             </div>
-            <figcaption>Back · Seattle Mariners · No. 56</figcaption>
+            <figcaption>Seattle Mariners · No. 56</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Randy Arozarena</h4>
@@ -1120,7 +1114,7 @@
                 <text class="jersey-number" x="90" y="128">4</text>
               </svg>
             </div>
-            <figcaption>Back · Chicago Cubs · No. 4</figcaption>
+            <figcaption>Chicago Cubs · No. 4</figcaption>
           </figure>
           <div class="player-copy">
             <h4>Pete Crow-Armstrong</h4>
