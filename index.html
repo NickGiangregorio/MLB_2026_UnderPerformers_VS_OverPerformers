@@ -580,12 +580,36 @@
       font-weight: 400;
       line-height: 1.12;
     }
-    .player-copy p:last-child {
+    .player-copy > p {
       margin: 9px 0 0;
       color: #59677a;
       font-size: 11px;
       line-height: 1.55;
     }
+    .player-sources {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 5px 10px;
+      margin-top: 9px;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    .player-sources-label {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .player-sources a {
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .player-sources a:hover { color: var(--ink); }
+    .player-sources a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
     .closing {
       max-width: 750px;
       margin: 56px auto 0;
@@ -827,6 +851,10 @@
               <div><dt>Hits</dt><dd>133</dd></div>
             </dl>
             <p>Perez hit .229 with a career-low offensive season by wOBA, though he still put up 21 home runs and 78 RBI and became Kansas City’s all-time home run leader. A stronger second half offers optimism for 2027.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.si.com/mlb/royals/onsi/salvador-perez-is-on-the-decline-but-the-second-half-of-2026-shows-he-still-has-gas-left-in-the-tank-01m6h24dt9er" target="_blank" rel="noopener noreferrer">Sports Illustrated feature</a>
+            </div>
           </div>
         </article>
         <article class="player-profile under">
@@ -858,6 +886,11 @@
               <div><dt>Hits</dt><dd>141</dd></div>
             </dl>
             <p>Guerrero Jr. set full-season career lows with nine home runs, 57 RBI and a .688 OPS, which fell 160 points from the year before. His wOBA trailed his xwOBA, and he had laser eye surgery early in the offseason.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.cbssports.com/mlb/players/2221784/guerrero/fantasy/" target="_blank" rel="noopener noreferrer">CBS Sports fantasy profile</a>
+              <a href="https://www.cbssports.com/mlb/players/2221784/vladimir-guerrero" target="_blank" rel="noopener noreferrer">CBS Sports player profile</a>
+            </div>
           </div>
         </article>
         <article class="player-profile under">
@@ -889,6 +922,10 @@
               <div><dt>Hits</dt><dd>106</dd></div>
             </dl>
             <p>In his first year with the Mets, Semien hit .215 with 15 home runs, 49 RBI and a .620 OPS, while adding 10 steals. His .300 xwOBA was higher than his actual mark, but still pointed to modest offensive production.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.cbssports.com/mlb/players/1947827/semien/fantasy/" target="_blank" rel="noopener noreferrer">CBS Sports fantasy profile</a>
+            </div>
           </div>
         </article>
         <article class="player-profile under">
@@ -920,6 +957,10 @@
               <div><dt>Hits</dt><dd>82</dd></div>
             </dl>
             <p>After hitting 60 home runs in 2025, Raleigh batted .182 with 23 home runs and 69 RBI in 2026. He had his first three-home-run game in August, then underwent left shoulder surgery in October and was expected back by spring training.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.cbssports.com/mlb/players/2933037/cal-raleighs/" target="_blank" rel="noopener noreferrer">CBS Sports profile</a>
+            </div>
           </div>
         </article>
         <article class="player-profile under">
@@ -951,6 +992,11 @@
               <div><dt>Hits</dt><dd>114</dd></div>
             </dl>
             <p>Duran’s 20 home runs and 21 steals showed his power and speed remained, but he hit .207 with a .627 OPS. His .301 xwOBA suggests the results lagged his expected production; a trade from Boston to San Diego gives him a fresh start.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://nesn.com/boston-red-sox/news/red-sox-year-review-2026-jarren-duran-season/04d142b76beb2881cd303963" target="_blank" rel="noopener noreferrer">NESN season review</a>
+              <a href="https://blogs.fangraphs.com/red-sox-trade-jarren-duran-to-padres/" target="_blank" rel="noopener noreferrer">FanGraphs trade analysis</a>
+            </div>
           </div>
         </article>
       </div>
@@ -1006,6 +1052,10 @@
               <div><dt>Hits</dt><dd>154</dd></div>
             </dl>
             <p>Rafaela reached his first All-Star Game after batting .285 with 16 home runs, 70 RBI and 17 steals. He also earned a second Gold Glove in center field. His +.047 wOBA–xwOBA gap was the largest in this group.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://fantasydata.com/mlb/ceddanne-rafaela-fantasy/10010899" target="_blank" rel="noopener noreferrer">FantasyData profile</a>
+            </div>
           </div>
         </article>
         <article class="player-profile over">
@@ -1037,6 +1087,11 @@
               <div><dt>Hits</dt><dd>175</dd></div>
             </dl>
             <p>Simpson turned his speed into a .306 average and 46 steals, despite not hitting a home run. His season also brought a major defensive turnaround, moving from among baseball’s weakest defenders to one of its strongest.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.cbssports.com/mlb/players/29075503/simpson/fantasy/" target="_blank" rel="noopener noreferrer">CBS Sports fantasy profile</a>
+              <a href="https://www.mlb.com/amp/news/chandler-simpson-2026-analysis.html" target="_blank" rel="noopener noreferrer">MLB.com analysis</a>
+            </div>
           </div>
         </article>
         <article class="player-profile over">
@@ -1068,6 +1123,11 @@
               <div><dt>Hits</dt><dd>164</dd></div>
             </dl>
             <p>The Rockies rookie hit .300 with 16 home runs, 73 RBI and an .843 OPS. His .390 on-base percentage led the National League, and he finished fifth in Rookie of the Year voting.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.si.com/mlb/rockies/onsi/grading-tj-rumfield-rookie-season-with-colorado-rockies" target="_blank" rel="noopener noreferrer">Sports Illustrated review</a>
+              <a href="https://www.mlb.com/dodgers/news/tj-rumfield-looks-for-more-after-excellent-rookie-season" target="_blank" rel="noopener noreferrer">MLB.com rookie outlook</a>
+            </div>
           </div>
         </article>
         <article class="player-profile over">
@@ -1099,6 +1159,10 @@
               <div><dt>Hits</dt><dd>161</dd></div>
             </dl>
             <p>Arozarena put together a career year, batting .281/.381/.484 with 26 home runs and 26 steals. He was a consistent bright spot for Seattle during a disappointing season and entered free agency afterward.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.cbssports.com/mlb/players/2914723/" target="_blank" rel="noopener noreferrer">CBS Sports profile</a>
+            </div>
           </div>
         </article>
         <article class="player-profile over">
@@ -1130,6 +1194,11 @@
               <div><dt>Hits</dt><dd>175</dd></div>
             </dl>
             <p>Crow-Armstrong was the unanimous NL MVP, with 45 home runs, 41 steals and elite center-field defense. His .374 xwOBA shows his breakout was supported by strong expected production, not just the box-score results.</p>
+            <div class="player-sources">
+              <span class="player-sources-label">Read more</span>
+              <a href="https://www.mlb.com/cubs/news/pete-crow-armstrong-wins-2026-nl-mvp" target="_blank" rel="noopener noreferrer">MLB.com Cubs article</a>
+              <a href="https://www.mlb.com/rangers/news/pete-crow-armstrong-wins-2026-nl-mvp" target="_blank" rel="noopener noreferrer">MLB.com Rangers article</a>
+            </div>
           </div>
         </article>
       </div>
